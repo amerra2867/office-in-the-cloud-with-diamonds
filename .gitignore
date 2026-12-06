@@ -1,0 +1,20 @@
+# credentials and identity stores never enter this repo
+identities/
+secrets/
+*.env
+*.pem
+*.key
+*token*
+*.bak
+# runtime state, logs, ledgers
+*.log
+*.jsonl
+!x-test/results.jsonl
+!bin/gs_token.py
+!sessions/storefront/bar_token.js
+state*.json
+.pw-*/
+.ccache/
+.cache/
+__pycache__/
+node_modules/

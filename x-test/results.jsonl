@@ -1,0 +1,11 @@
+{"ok":true,"stage":"home","url":"https://x.com/home","reason":"","ms":42624,"tag":"r1-fresh-direct"}
+{"ok":true,"stage":"home","url":"https://x.com/home","reason":"","ms":43082,"tag":"r2-fresh-direct"}
+{"ok":true,"stage":"home","url":"https://x.com/home","reason":"","ms":43039,"tag":"r3-fresh-direct"}
+{"ok":true,"stage":"home","url":"https://x.com/home","reason":"","ms":6916,"tag":"reuse-r1-direct"}
+{"ok":true,"stage":"home","url":"https://x.com/home","reason":"","ms":7043,"tag":"reuse-r1-direct-2"}
+{"ok":false,"stage":"exception","url":null,"reason":"TimeoutError: locator.click: Timeout 45000ms exceeded.","ms":64329,"tag":"r4-fresh-usproxy"}
+{"ok":true,"stage":"home","url":"https://x.com/home","reason":"","ms":8502,"tag":"reuse-r1-usproxy"}
+{"ok":false,"stage":"totp","url":null,"reason":"wrong code outcome: X - The Everything App / X Use another method Enter your two factor code Use your authenticator app to generate the code","ms":35722,"tag":"r5-wrong-totp"}
+{"ok":false,"stage":"error","url":"https://x.com/","reason":"no timeline: Happening now. Continue with phone Continue with Google Weiter mit Google Continue with Apple or Email or username Continue By continuing, you agree to our Term","ms":47510,"tag":"r5-wrong-then-fix"}
+{"ok": true, "stage": "home", "url": "https://x.com/home", "reason": "", "ms": 44721, "tag": "r9-recovery", "ts": "2026-12-04T10:25:00Z"}
+{"ok": true, "stage": "home", "url": "https://x.com/home", "reason": "", "ms": 49100, "tag": "r10-wrong-then-right", "ts": "2026-12-04T10:27:00Z"}

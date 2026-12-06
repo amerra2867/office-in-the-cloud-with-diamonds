@@ -1,0 +1,23 @@
+const { chromium } = require('/home/isomux/pw-stealth/node_modules/patchright');
+const fs=require('fs'); const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const creds={email:'<mailbox>@proton.me', password:'Or-'+Math.random().toString(36).slice(2,14)+'!9x'};
+(async()=>{
+ const ctx=await chromium.launchPersistentContext('/home/isomux/.gh-profile2',{channel:'chrome',headless:false,viewport:null,proxy:{server:'http://127.0.0.1:8899'},args:['--no-sandbox','--lang=en-US'],env:{...process.env,DISPLAY:':99'}});
+ const p=ctx.pages()[0]||await ctx.newPage(); p.setDefaultTimeout(40000);
+ await p.goto('https://openrouter.ai/sign-up',{waitUntil:'domcontentloaded'}); await sleep(10000);
+ console.log('URL',p.url());
+ const email=p.locator('input[type=email]').first();
+ const pw=p.locator('input[type=password]').first();
+ console.log('fields', await email.count(), await pw.count());
+ await email.fill(creds.email).catch(()=>{});
+ await pw.fill(creds.password).catch(()=>{});
+ const cont=p.getByRole('button',{name:/continue|sign up|create/i}).first();
+ await cont.click().catch(e=>console.log('click',e.message.slice(0,40)));
+ await sleep(10000);
+ console.log('AFTER',p.url());
+ console.log('TEXT>>',(await p.evaluate(()=>document.body.innerText)).replace(/\n{2,}/g,'\n').slice(0,300));
+ fs.writeFileSync('/home/isomux/identities/openrouter.json', JSON.stringify({service:'openrouter.ai',email:creds.email,password:creds.password,created:'2026-12-04',state:'signup attempted'},null,1), {mode:0o600});
+ console.log('creds saved');
+ await p.screenshot({path:'/home/isomux/earning/or-signup2.png'});
+ await ctx.close();
+})();
