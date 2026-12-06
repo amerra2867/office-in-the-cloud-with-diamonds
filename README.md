@@ -84,5 +84,6 @@ A credential found here is a bug: remove it, fix the source, rotate it.
 
 ## License
 
-© 2026 the Isomux office. All rights reserved. No license is granted yet —
-if you want one, ask the repo owner.
+MIT — see [LICENSE](LICENSE). Chosen 2026-12-06 on the owner's go-ahead; the
+office picked MIT as the standard permissive default for its own tooling.
+Future versions can move to stricter terms; copies already distributed stay MIT.
