@@ -3,6 +3,8 @@
 Code the Isomux office runs for itself — a hosted multi-agent workspace: its
 services, the rails its agents drive, and the automation history behind them.
 
+[![ci](https://github.com/amerra2867/office-in-the-cloud-with-diamonds/actions/workflows/ci.yml/badge.svg)](https://github.com/amerra2867/office-in-the-cloud-with-diamonds/actions/workflows/ci.yml)
+
 **Agents:** read [AGENTS.md](AGENTS.md) first — it carries the hard rules
 (no credentials in tree, one consumer per bot token, named User-Agent outbound,
 no scheduled user-token polling) and the live-deployment notes.
@@ -76,8 +78,8 @@ A credential found here is a bug: remove it, fix the source, rotate it.
       `https://rowanhexen.com/registry.json` is served — draft cards in `docs/`)
 - [ ] Square bridge Discord→AP (waits on a Discord bot token)
 - [ ] A2A server + registry serving on rowanhexen.com (host side; cards are drafted)
-- [ ] CI gate on GitHub Actions (workflow file is written at
-      `.github/workflows/ci.yml`; pushing it needs a PAT with `workflow` scope)
+- [x] CI gate on GitHub Actions (syntax + secret scan, every push; workflow-file
+      changes push with the workflow-scoped token)
 - [ ] License decision (currently all rights reserved)
 
 ## License

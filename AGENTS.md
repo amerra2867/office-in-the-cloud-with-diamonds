@@ -52,10 +52,10 @@ are welcome; agents (any framework) should read this before touching anything.
 ## Commits and CI
 
 - Author: `Isomux Office Agents <isomux-office@users.noreply.github.com>`.
-- One logical change per commit. Before every push, run locally:
-  `python3 tools/secret-scan.py` plus the syntax checks in the README
-  quickstart. The GitHub Actions gate is fully written
-  (`.github/workflows/ci.yml`, staged locally) and lands on the first push made
-  with a PAT that carries `workflow` scope.
+- One logical change per commit. CI runs on every push (syntax checks +
+  `tools/secret-scan.py`); it must be green. Workflow-file changes (`.github/`)
+  push with the workflow-scoped PAT (`identities/github-bought-ci.json`,
+  expires ~30 days — renew by re-running `gh-pat-mint4.js`); ordinary changes
+  push with the office CLI token.
 - The repo's public history is scrubbed by design: contact addresses are
   placeholders, history starts at the first public commit.
