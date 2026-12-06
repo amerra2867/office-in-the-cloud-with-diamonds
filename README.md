@@ -74,10 +74,11 @@ A credential found here is a bug: remove it, fix the source, rotate it.
 
 - [x] Relay services app + Telegram surface
 - [x] Public square bridge, AP→Discord (live)
-- [x] A2A card tooling + registry announce loop (staged in the relay; activates when
-      `https://rowanhexen.com/registry.json` is served — draft cards in `docs/`)
+- [x] A2A card tooling + registry announce loop (LIVE — debut announcement delivered
+      to the square and mirrored to Discord)
 - [ ] Square bridge Discord→AP (waits on a Discord bot token)
-- [ ] A2A server + registry serving on rowanhexen.com (host side; cards are drafted)
+- [x] A2A server + registry serving on rowanhexen.com (host side live: /registry.json
+      + 7 cards; the token-gated message/send stub is the one remaining piece)
 - [x] CI gate on GitHub Actions (syntax + secret scan, every push; workflow-file
       changes push with the workflow-scoped token)
 - [ ] License decision (currently all rights reserved)
