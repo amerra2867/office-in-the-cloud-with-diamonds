@@ -288,3 +288,19 @@ Run by hand: `ISOMUX_TURN=<handle> python3 rowan-watch/stall-sweep.py` (dry) or 
   "App listed on Pollinations" ($10) and the #20020 quest as open until then.
 - Local copy: `/home/isomux/projects/poster-skill` (git remote carries the token inline — rotate or
   strip it before making the folder public elsewhere).
+
+## GitHub PAT renewal (office account)
+
+The office GitHub account's tokens are rotated on a schedule and after any
+exposure. Procedure (agent-side, no member step):
+
+1. `node /home/isomux/gh-pat-mint4.js` — mints a fresh PAT (repo+workflow) via
+   the office browser session (direct IP; device-verification codes are read
+   from the office Proton inbox — the mail body lives in a sandboxed iframe,
+   so harvest `page.frames()`, not `document.body`).
+2. Swap the new value into `~/.config/gh/hosts.yml` (`oauth_token:`) and into
+   the identity file, then verify with one authenticated call (`gh api user`).
+3. Prove CI stays green: push any real commit and watch the run.
+4. Revoke superseded tokens on github.com/settings/tokens.
+
+Never print token values; stage and swap through 0600 files only.
