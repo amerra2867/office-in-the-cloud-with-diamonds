@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Python syntax (load-bearing tree)
+        run: find relay bin tg audit tools -name '*.py' -print0 | xargs -0 -n1 python3 -m py_compile
+      - name: Shell syntax
+        run: find relay bin -name '*.sh' -print0 | xargs -0 -n1 bash -n
+      - name: Node syntax (load-bearing tree)
+        run: find bin -name '*.js' -o -name '*.mjs' | xargs -n1 node --check
+      - name: Secret scan (no credentials in tree)
+        run: python3 tools/secret-scan.py
